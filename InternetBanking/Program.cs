@@ -5,6 +5,9 @@ using InternetBanking.Infrastructure.Identity.Entities;
 using InternetBanking.Infrastructure.Identity.Seeds;
 using Microsoft.AspNetCore.Identity;
 using InternetBanking.WebApp.Middlewares;
+using Microsoft.EntityFrameworkCore;
+using InternetBanking.Infrastructure.Persistence.Contexts;
+using InternetBanking.Infrastructure.Identity.Contexts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +29,14 @@ using (var scope = app.Services.CreateScope())
 
     try
     {
+        // Run database migrations
+        var applicationContext = services.GetRequiredService<ApplicationContext>();
+        var identityContext = services.GetRequiredService<IdentityContext>();
+        
+        await applicationContext.Database.MigrateAsync();
+        await identityContext.Database.MigrateAsync();
+
+        // Seed default data
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
@@ -35,7 +46,8 @@ using (var scope = app.Services.CreateScope())
     }
     catch (Exception ex)
     {
-
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
     }
 }
 

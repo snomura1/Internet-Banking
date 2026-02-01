@@ -1,3 +1,9 @@
+#site4
+__ユーザー名__: `adminuser` __パスワード__: `123Pa$$word!`
+__ユーザー名__: `clientuser` __パスワード__: `123Pa$$word!`
+
+
+
 # Internet Banking App
 
 Internet Banking App is a web application developed using ASP.NET Core MVC 6, designed for managing banking operations with two user roles: Administrator and Client.

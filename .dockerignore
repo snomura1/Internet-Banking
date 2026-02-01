@@ -1,0 +1,29 @@
+# Directories
+**/bin/
+**/obj/
+**/out/
+**/TestResults/
+
+# Files
+**/*.user
+**/*.suo
+**/.vs/
+**/.vscode/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+*.md
+README.md
+
+# OS
+.DS_Store
+Thumbs.db
